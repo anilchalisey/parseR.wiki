@@ -69,7 +69,7 @@ Table 2: R packages required for parseR
 | statmod              | 1.4.29  | CRAN         |
 | tidyverse            | 1.1.1   | CRAN         |
 
-A detailed guide to installation of these programs and packages may be found in the accompanying vignette `Setting Up WSL`, which contains instructions for both Linux and Windows 10.
+A detailed guide to installation of these programs and packages may be found [here](https://github.com/anilchalisey/parseR/wiki/Setting-up-WSL-Bash-on-Windows-10), which contains instructions for both Linux and Windows 10.
 
 Installing parseR
 -----------------
