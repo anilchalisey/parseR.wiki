@@ -37,7 +37,9 @@ Installing and loading
 Prerequisites
 -------------
 
-In addition to the parseR package itself, the workflow requires installation of several other command line tools and R packages. The command line tools required for the package are shown in Table @ref(tab:clt), and the R packages in Table @ref(tab:rpack).
+In addition to the parseR package itself, the workflow requires installation of several other command line tools and R packages. The command line tools required for the package are shown in Table 1, and the R packages in Table 2.
+
+Table 1: Command line tools required for parseR.
 
 | tools    | min\_version |
 |:---------|:-------------|
@@ -46,6 +48,8 @@ In addition to the parseR package itself, the workflow requires installation of 
 | R        | 3.3.0        |
 | sambamba | 0.6.6        |
 | samtools | 1.4.1        |
+
+Table 2: R packages required for parseR
 
 | package              | version | repository   |
 |:---------------------|:--------|:-------------|
@@ -177,11 +181,13 @@ This step is performed by the `run_diff()` function. There are two starting poin
 -   experimentTitle - a name for the experiment. Currently, this does not do much, but in a later revision of the program, reports will be generated using this information.
 -   modules - the programs to use for differential analysis. This may be any combination of "L" (limma), "E" (edgeR), and "D" (DESEq2). If more than one program is chosen, additional output files are produced indicating the genes which were identified as differential by all the programs.
 -   p.value - the adjusted p-value for significance testing; the default is 0.05.
--   sample.path - the path to a sample metadata file. This is a tab-delimited text file containing information about the samples being analysed in tabular format. An example of such a file is shown in Table @ref(tab:samp). The important columns in this file are:
+-   sample.path - the path to a sample metadata file. This is a tab-delimited text file containing information about the samples being analysed in tabular format. An example of such a file is shown in Table 3. The important columns in this file are:
 
     -   **basename**: the basename of the samples. For example, if a BAM file for counting is located at `/bamfiles/WT_HEK_sample1.bam`, then the basename is `WT_HEK_sample1`, i.e., the filename without the path and extension. If starting from an externally generated count matrix, then the basename is the column name used to describe that sample.
     -   **a contrast column**: the name of this column is up to the user's discretion, but this column contains information about the contrasts of interest. Thus, if the analysis was comparing wild-type cells with cells that had gene 1 or gene 2 knocked out, then the entries in this column might be `WT`, `KO1`, and `KO2`.
     -   **a column indicating blocking factors or batch effect**: the name of this column is up to the user's discretion, but this column contains information about blocking factors or batch effect. This, if the analysis had three replicates for each condition, this might contain that information in the form of the entries `1`, `2`, and `3`. Alternatively, the experiment may contain multiple cell types, but the desire is to compare one condition against other condition, but still take into account that there might be differences between cell types - in this situation, this column would be used to indicate cell type.
+
+Table 3: An example sample metadata table.
 
 | basename           | condition |  replicate| celltype | condition.celltype |
 |:-------------------|:----------|----------:|:---------|:-------------------|
@@ -316,17 +322,6 @@ Read counting and differential gene expression analysis
 -------------------------------------------------------
 
 Again, this is straightforward. The read counting is performed using the featureCounts function within the Subread program, and, in this example, the differential analysis performed using all three programs - limma, edgeR, and DESeq2. Before starting we first need to create a sample metadata file. This may be done externally or from within R, as shown here. We use the alignment files generated above - we can use either the unfiltered or filtered files, as the default counting settings automatically exclude improperly mapped or unmapped reads or those mapping to multiple locations. If there are very many BAM files, it is sometimes preferable to use the filtered files to reduce processing time, but as `align_rna()` appends "filtered" to the basename of the file, users may simply prefer to use the unfiltered files for ease of typing and aesthetic purposes.
-
-``` r
-md <- data.frame(
-  basename = c("HB1_sample", "HB2_sample", "HU1_sample", "HU2_sample",
-               "HO1_sample", "HO2_sample"),
-  condition = c(rep("BUFF", 2), rep("UNT", 2), rep("OX", 2)),
-  replicate = rep(c(1, 2), each = 1, times = 3))
-write.table(md, file = "target.txt", col.names = TRUE, 
-            row.names = TRUE, quote = FALSE, sep = "\t")
-knitr::kable(md)
-```
 
 | basename    | condition |  replicate|
 |:------------|:----------|----------:|
