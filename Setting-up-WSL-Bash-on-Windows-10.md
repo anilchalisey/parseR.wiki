@@ -95,9 +95,9 @@ rm -rf hisat2-2.0.5
 Installing R and RStudio
 ========================
 
-If using the WSL-based approach, there is no absolute requirement to install R or RStudio within WSL, as the workflow is to use R within Windows 10 and then to call Linux programs as needed. Installation in Windows 10 is straightforward - simply download the executables, double click and follow the instructions. I recommend using the Microsoft R Open (MRO) version of R which is super-charged with the Intel Maths Kernel for multi-threading.
+If using the WSL-based approach, there is no absolute requirement to install R or RStudio within WSL, as the workflow is to use R within Windows 10 and then to call Linux programs as needed. Installation in Windows 10 is straightforward - simply download the executables, double click and follow the instructions. I recommend using the Microsoft R Open (MRO) version of R which is super-charged with the Intel Maths Kernel Library for multi-threading.
 
-For those using Linux, then instructions are below. R and RStudio can usually only be installed if the user has root priviliges. If you do not have root priviliges then speak to your administrator.
+For those using Linux, then instructions are below. R and RStudio can usually only be installed if the user has root priviliges. If you do not have root priviliges then speak to your administrator.  Alternatively, it may also be installed using Anaconda, which will also install the key R packages.  The version of R installed via Anaconda is often one version behind the latest version from CRAN.
 
 The R-base available via apt-get is usually out-of-date and is best installed directly from CRAN or MRAN.
 
@@ -120,6 +120,12 @@ cd microsoft-r-open
 sudo ./install.sh
 cd ..
 rm microsoft-r-open*
+```
+
+To install via Anaconda:
+
+```bash
+conda install -c r r-essentials
 ```
 
 To install RStudio:
