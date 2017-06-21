@@ -69,7 +69,7 @@ Finally, add the bioconda channel and install software. This is much easier than
 
 ``` bash
 conda config --add channels bioconda
-conda install samtools bedtools fastqc sambamba MACS2
+conda install -c bioconda samtools bedtools fastqc sambamba MACS2 subread
 # these need to be added to the executable path.  Anaconda asks you whether
 # this should be done during its installation.  However, the path created
 # by anaconda is only accessible from within R by specifying the entire
@@ -97,7 +97,7 @@ Installing R and RStudio
 
 If using the WSL-based approach, there is no absolute requirement to install R or RStudio within WSL, as the workflow is to use R within Windows 10 and then to call Linux programs as needed. Installation in Windows 10 is straightforward - simply download the executables, double click and follow the instructions. I recommend using the Microsoft R Open (MRO) version of R which is super-charged with the Intel Maths Kernel Library for multi-threading.
 
-For those using Linux, then instructions are below. R and RStudio can usually only be installed if the user has root priviliges. If you do not have root priviliges then speak to your administrator.  Alternatively, it may also be installed using Anaconda, which will also install the key R packages.  The version of R installed via Anaconda is often one version behind the latest version from CRAN.
+For those using Linux, then instructions are below. R and RStudio can usually only be installed if the user has root priviliges. If you do not have root priviliges then speak to your administrator.  
 
 The R-base available via apt-get is usually out-of-date and is best installed directly from CRAN or MRAN.
 
@@ -121,8 +121,9 @@ sudo ./install.sh
 cd ..
 rm microsoft-r-open*
 ```
+It is also possible to install R using Anaconda.  This is very convenient if one does not have root priviliges.  The caveat, however, is that R packages must be installed in a non-standard way via conda channels, as the normal `install.packages()` route (see below) throws an error.
 
-To install via Anaconda:
+To install R via Anaconda:
 
 ```bash
 conda install -c r r-essentials
@@ -139,6 +140,12 @@ sudo gdebi -n rstudio-1.0.143-amd64.deb
 rm rstudio-1.0.143-amd64.deb
 ```
 
+To install RStudio via Anaconda
+
+```r
+conda install -c r rstudio
+```
+
 Installing key R packages
 =========================
 
@@ -152,17 +159,26 @@ sudo apt-get install libcurl4-openssl-dev libxml2 libxml2-dev libncurses5-dev zl
 
 In Windows 10 the Rtools package must be installed, which can be downloaded from [here](https://cran.r-project.org/bin/windows/Rtools/).
 
-To perform the subsequent steps in Linux open up an R terminal by typing `R` at the command line. In Windows 10 open up R or Microsoft R Open from the start menu. Then type the following commands. After these processes have finished running, the R terminal may be closed and we return to the bash terminal.
+To perform the subsequent steps in Linux open up an R terminal by typing `R` at the command line. In Windows 10 open up R or Microsoft R Open from the start menu. Then type the following commands. After these processes have finished running, the R terminal may be closed and we return to the bash terminal.  
 
 ``` r
 install.packages(c("tidyverse", "devtools", "rmarkdown", "knitr", "data.table",
                  "ggthemes"), dependencies = TRUE)
 source("http://bioconductor.org/biocLite.R")
 biocLite("BiocUpgrade")
-biocLite(c("limma", "DESeq2", "edgeR", "ComplexHeatmap", "goseq", "Rsamtools"), 
-         dependencies = TRUE)
+biocLite(c("rtracklayer", "limma", "DESeq2", "edgeR", "ComplexHeatmap", "goseq", 
+         "Rsamtools"), dependencies = TRUE)
 # once complete, close the R terminal
 q()
+```
+
+If R has been installed via Anaconda, then the steps for installing these packages is as follows:
+
+```r
+conda install -c r r-tidyverse r-devtools r-rmarkdown r-knitr r-data.table
+conda install -c ncil r-ggthemes=3.3.0
+conda install -c bioconda bioconductor-limma bioconductor-deseq2 bioconductor-edger
+conda install -c bioconda bioconductor-complexheatmap bioconductor-rsamtools bioconductor-rtracklayer
 ```
 
 Installing HOMER
