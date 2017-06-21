@@ -149,7 +149,7 @@ conda install -c r rstudio
 Installing key R packages
 =========================
 
-This first step is only required if on Linux and describes installation of some key linux packages on which subsequent R packages are dependent.
+This first step is only required if on Linux and describes installation of some key linux packages on which subsequent R packages are dependent.  On most systems, these packages will already be installed.  If they are not, root privilege is required.
 
 ``` bash
 sudo apt-get update
