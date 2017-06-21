@@ -178,7 +178,8 @@ If R has been installed via Anaconda, then the steps for installing these packag
 conda install -c r r-tidyverse r-devtools r-rmarkdown r-knitr r-data.table
 conda install -c ncil r-ggthemes=3.3.0
 conda install -c bioconda bioconductor-limma bioconductor-deseq2 bioconductor-edger
-conda install -c bioconda bioconductor-complexheatmap bioconductor-rsamtools bioconductor-rtracklayer
+conda install -c bioconda bioconductor-complexheatmap bioconductor-rsamtools 
+conda install -c bioconda bioconductor-goseq bioconductor-rtracklayer
 ```
 
 Installing HOMER
