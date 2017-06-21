@@ -121,7 +121,7 @@ sudo ./install.sh
 cd ..
 rm microsoft-r-open*
 ```
-It is also possible to install R using Anaconda.  This is very convenient if one does not have root priviliges.  The caveat, however, is that R packages must be installed in a non-standard way via conda channels, as the normal `install.packages()` route (see below) throws an error.
+It is also possible to install R using Anaconda.  This may be a solution if one does not have root priviliges.  The caveat, however, is that R packages must be installed in a non-standard way via conda channels, as the normal `install.packages()` route (see below) throws an error.  Also, on some systems, I have found that this results in errors in rendering fonts in plots.
 
 To install R via Anaconda:
 
@@ -163,11 +163,11 @@ To perform the subsequent steps in Linux open up an R terminal by typing `R` at 
 
 ``` r
 install.packages(c("tidyverse", "devtools", "rmarkdown", "knitr", "data.table",
-                 "ggthemes"), dependencies = TRUE)
+                 "ggthemes"))
 source("http://bioconductor.org/biocLite.R")
 biocLite("BiocUpgrade")
 biocLite(c("rtracklayer", "limma", "DESeq2", "edgeR", "ComplexHeatmap", "goseq", 
-         "Rsamtools"), dependencies = TRUE)
+         "Rsamtools"))
 # once complete, close the R terminal
 q()
 ```
