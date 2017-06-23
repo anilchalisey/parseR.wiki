@@ -334,6 +334,21 @@ Again, this is straightforward. The read counting is performed using the feature
 
 Once the sample metadata file is ready, the rest of the analysis proceeds with a call to the `run_diff()` function.
 
+```{r
+bamfiles <- list.files(path = "bamfiles/bam", 
+                       pattern = "bam$", full.names = TRUE)
+results <- run_diff(threads = 4, 
+                    experimentTitle = "RNA-seq of oxLDL treated HAECs",
+                    modules = "LED", p.value = 0.05, 
+                    sample.path = "target.txt", 
+                    contrast.column = "condition", 
+                    block.column = "replicate", 
+                    contrast.levels = c("UNT", "BUFF", "OX"), 
+                    count = TRUE, 
+                    featurecounts = "featureCounts",
+                    bamfiles = bamfiles)
+```
+
 The result of the `run_diff()` function call is a counts file of gene expression, various plots showing count distribution, sample distance (in the form of MDS or PCA plots), the effects of the count normalisation applied during differential analysis, and the results of the actual differential analysis itself, both in tabulated and graphical forms. These are all contained within the directory `DE_analysis`. Within the subdirectories, you will notice some files with the prefix "BUFF-UNT", "OX-UNT", "OX-BUFF". These are the individual results for the three specific comparisons. In addition, within the `Common_results` directory, there are also venn diagrams showing how many genes were identified as differentially expressed using each of the three programs, and also a tab-delimited file with the P-values, fold-change and raw counts for these genes (the `*_common.txt` files).
 
 Pathway analysis
