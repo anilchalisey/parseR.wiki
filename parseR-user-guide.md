@@ -321,7 +321,19 @@ align_rna(threads = 4, out.dir = "bamfiles", bigwig = FALSE,
 Read counting and differential gene expression analysis
 -------------------------------------------------------
 
-Again, this is straightforward. The read counting is performed using the featureCounts function within the Subread program, and, in this example, the differential analysis performed using all three programs - limma, edgeR, and DESeq2. Before starting we first need to create a sample metadata file. This may be done externally or from within R, as shown here. We use the alignment files generated above - we can use either the unfiltered or filtered files, as the default counting settings automatically exclude improperly mapped or unmapped reads or those mapping to multiple locations. If there are very many BAM files, it is sometimes preferable to use the filtered files to reduce processing time, but as `align_rna()` appends "filtered" to the basename of the file, users may simply prefer to use the unfiltered files for ease of typing and aesthetic purposes.
+Again, this is straightforward. The read counting is performed using the featureCounts function within the Subread program, and, in this example, the differential analysis performed using all three programs - limma, edgeR, and DESeq2. Before starting we first need to create a sample metadata file. This may be done externally or from within R, as shown here (Table 4). We use the alignment files generated above - we can use either the unfiltered or filtered files, as the default counting settings automatically exclude improperly mapped or unmapped reads or those mapping to multiple locations. If there are very many BAM files, it is sometimes preferable to use the filtered files to reduce processing time, but as `align_rna()` appends "filtered" to the basename of the file, users may simply prefer to use the unfiltered files for ease of typing and aesthetic purposes.
+
+```{r sample}
+md <- data.frame(
+  basename = c("HB1_sample", "HB2_sample", "HU1_sample", "HU2_sample",
+               "HO1_sample", "HO2_sample"),
+  condition = c(rep("BUFF", 2), rep("UNT", 2), rep("OX", 2)),
+  replicate = rep(c(1, 2), each = 1, times = 3))
+write.table(md, file = "target.txt", col.names = TRUE, 
+            row.names = TRUE, quote = FALSE, sep = "\t")
+```
+
+Table 4: Sample metadata table for worked example.
 
 | basename    | condition |  replicate|
 |:------------|:----------|----------:|
